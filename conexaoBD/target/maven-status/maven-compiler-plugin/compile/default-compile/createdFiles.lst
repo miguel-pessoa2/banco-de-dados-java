@@ -1,0 +1,4 @@
+com\mycompany\conexaobd\ConnectionFactory.class
+com\mycompany\conexaobd\ConexaoBD.class
+com\mycompany\conexaobd\PessoaDAO.class
+com\mycompany\conexaobd\Pessoa.class
