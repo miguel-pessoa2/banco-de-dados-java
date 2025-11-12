@@ -9,7 +9,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.List;
 
 /**
  *
@@ -76,6 +75,18 @@ public class PessoaDAO {
         catch(SQLException exc){
             System.out.println("Erro ao resgatar pessoas: " + exc.getMessage());
             return null;
+        }
+    }
+    
+    public void deletePessoa(Connection conn, int id){
+        
+        String sql = "delete from tb_pessoa where id = ?;";
+        try(PreparedStatement ps = conn.prepareStatement(sql); conn;){
+            ps.setInt(1, id);
+            ps.executeUpdate();
+        }
+        catch(SQLException exc){
+            System.out.println("Erro ao deletar pessoa: " + exc.getMessage());
         }
     }
 }

@@ -4,10 +4,6 @@
 
 package com.mycompany.conexaobd;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
@@ -25,12 +21,19 @@ public class ConexaoBD {
         ConnectionFactory cf = new ConnectionFactory();
         PessoaDAO dao = new PessoaDAO();
         
-        String option = JOptionPane.showInputDialog("Selecione uma opção: \n1: selecionar pessoas.\n2: atualizar pessoa.\n3: inserir pessoa.");
+        String option = JOptionPane.showInputDialog("""
+                                                    Selecione uma opção: 
+                                                    1: selecionar pessoas.
+                                                    2: atualizar pessoa.
+                                                    3: inserir pessoa.
+                                                    4. deletar pessoa.""");
         
         switch(option){
             case "1" -> {
                 pessoasList = dao.getPessoas(cf.createConnection());
-
+                for(Pessoa p : pessoasList){
+                    System.out.println(p.toString());
+                }
             }
             case "2" -> {
                 Pessoa pessoa = Pessoa.createPessoaUpdate();
@@ -40,10 +43,12 @@ public class ConexaoBD {
                 Pessoa pessoa = Pessoa.createPessoaInsert();
                 dao.insertPessoa(cf.createConnection(), pessoa);
             }
+            case "4" -> {
+                int id = Integer.parseInt(JOptionPane.showInputDialog("Qual é o id do usuário a ser deletado?"));
+                dao.deletePessoa(cf.createConnection(), id);
+            }
+            default -> JOptionPane.showMessageDialog(null, "Operação inválida");
         }
         
-        for(Pessoa p : pessoasList){
-            System.out.println(p.toString());
-        }
     }
 }

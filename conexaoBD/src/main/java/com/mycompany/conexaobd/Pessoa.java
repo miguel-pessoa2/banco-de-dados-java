@@ -12,13 +12,19 @@ import javax.swing.JOptionPane;
  */
 public class Pessoa {
 
-    private int id = 0;
+    private int id;
     private String nome;
     private String fone;
     private String email;
     
     Pessoa(int id, String nome, String fone, String email){
         this.id = id;
+        this.nome = nome;
+        this.fone = fone;
+        this.email = email;
+    }
+    Pessoa(String nome, String fone, String email){
+        this.id = 0;
         this.nome = nome;
         this.fone = fone;
         this.email = email;
@@ -38,7 +44,7 @@ public class Pessoa {
         String fone = JOptionPane.showInputDialog("Qual será o telefone da pessoa?");
         String email = JOptionPane.showInputDialog("Qual será o email da pessoa?");
         
-        return new Pessoa(0, nome, fone, email);
+        return new Pessoa(nome, fone, email);
     }
     
   
